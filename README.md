@@ -32,3 +32,13 @@ python log_summary.py sample.log --level ERROR
 ## 输入格式
 
 输入是 UTF-8 文本，每行第一个以空白隔开的字段是级别，后面可以跟日志内容。空行会被忽略，级别无法识别的非空行计入 SKIPPED。`sample.log` 使用虚构数据，供运行和测试。
+
+## 运行测试
+
+在项目目录运行标准库自带的测试工具：
+
+```sh
+python -m unittest -v
+```
+
+测试覆盖正常日志、空白行、未知级别和空文件。
