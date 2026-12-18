@@ -27,13 +27,15 @@ def summarize_log(path: Path) -> tuple[Counter[str], int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Count INFO, WARNING, and ERROR log lines.")
     parser.add_argument("log_file", type=Path, help="Path to a UTF-8 text log file")
+    parser.add_argument("--level", type=str.upper, choices=LEVELS, help="Show only this log level")
     args = parser.parse_args()
-
     try:
         counts, skipped = summarize_log(args.log_file)
     except (OSError, UnicodeError) as error:
         parser.exit(1, f"Cannot read log file: {error}\n")
-
+    if args.level is not None:
+        print(f"{args.level}: {counts[args.level]}")
+        return
     for level in LEVELS:
         print(f"{level}: {counts[level]}")
     print(f"SKIPPED: {skipped}")
